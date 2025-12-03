@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2 class='fw-bold fs-3 text-primary'>Welcome, {{ username }}</h2>
+
+    {% if request.user.is_superuser %}
+    <div class="row">
+        <div class="col-md-4">
+            <div class="dashboard-box">
+                <h5 class='text-center fw-bold fs-3 text-white'>
+                    <i class="bi bi-box-seam"></i> Total Products
+                </h5>
+                <p class='text-center pt-2 fs-2 text text-white'>{{ products.count }}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-box">
+                <h5 class='text-center fw-bold fs-3 text-white'>
+                    <i class="bi bi-cash-coin"></i> Total Sales
+                </h5>
+                <p class='text-center pt-2 fs-2 text-white'>{{ sales.count }}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-box">
+                <h5 class='text-center fw-bold fs-4 text-white'>
+                    <i class="bi bi-people-fill"></i> Total Employees
+                </h5>
+                <p class='text-center pt-2 fs-2 text text-white'>{{ employees.count }}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="dashboard-box">
+                <h5 class='text-center fw-bold fs-3 text-white'>
+                    <i class="bi bi-check2-circle"></i> Available Products
+                </h5>
+                <p class='text-center pt-2 fs-2 text text-white'>{{ products.count }}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="dashboard-box">
+                <h5 class='text-center fw-bold fs-3 text-white'>
+                    <i class="bi bi-journal-text"></i> Sales Records
+                </h5>
+                <p class='text-center pt-2 fs-2 text text-white'>{{ sales.count }}</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+        <p>You are logged in as a regular employee. Limited dashboard access.</p>
+    {% endif %}
+{% endblock %}

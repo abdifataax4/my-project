@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<h4>{{ form.instance.pk|yesno:"Update Salary Payment,Add Salary Payment" }}</h4>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'salary_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

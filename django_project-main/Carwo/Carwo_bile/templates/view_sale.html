@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4><strong>Sale Details</strong></h4>
+<div class="card p-4 bg-white">
+    <p><strong>Product:</strong> {{ sale.Item_name.Item_name }}</p>
+    <p><strong>Customer:</strong> {{ sale.Customer.Cust_name }}</p>
+    <p><strong>Employee:</strong> {{ sale.Employee.Emp_Name }}</p>
+    <p><strong>Quantity:</strong> {{ sale.Quantity }}</p>
+    <p><strong>Total Price:</strong> {{ sale.Total_price }}</p>
+    <p><strong>Sale Date:</strong> {{ sale.Sale_date }}</p>
+    <div class="mt-3">
+        <a href="{% url 'update_sale' sale.id %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'sales' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

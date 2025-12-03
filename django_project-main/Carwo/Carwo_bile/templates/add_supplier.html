@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<h4><strong>Add Suppliers</strong></h4>
+<div class="card p-4 bg-white">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-success">Submit Sale</button>
+        <a href="{% url 'suppliers' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

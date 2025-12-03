@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4><strong>Inventory Details</strong></h4>
+<div class="card p-4 bg-white">
+    <p><strong>Product:</strong> {{ inventory.Product.Item_name }}</p>
+    <p><strong>Stock Quantity:</strong> {{ inventory.Stock_qty }}</p>
+    <p><strong>Last Updated:</strong> {{ inventory.Last_update }}</p>
+    <div class="mt-3">
+        <a href="{% url 'update_inventory' inventory.pk %}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'inventorys' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

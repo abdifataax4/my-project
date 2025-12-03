@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Salary Payment Details</h4>
+
+<table class="table table-bordered">
+    <tr><th>Employee</th><td>{{ salary.employee.Emp_Name }}</td></tr>
+    <tr><th>Amount</th><td>{{ salary.amount }}</td></tr>
+    <tr><th>Payment Date</th><td>{{ salary.payment_date }}</td></tr>
+    <tr><th>Month</th><td>{{ salary.month }}</td></tr>
+    <tr><th>Year</th><td>{{ salary.year }}</td></tr>
+</table>
+
+<a href="{% url 'salary_list' %}" class="btn btn-primary">Back to Salaries</a>
+{% endblock %}

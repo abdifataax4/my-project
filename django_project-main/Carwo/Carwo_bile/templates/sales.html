@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4 class="d-flex justify-content-between">
+    <strong class='text-primary'>Sales</strong>
+    <a href="{% url 'sale' %}" class="btn btn-primary mb-3">+ Add Sale</a>
+</h4>
+
+<!-- Search Form -->
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search by product or customer..." value="{{ query }}">
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+</form>
+
+<!-- Sales Table -->
+<table class="table table-striped table-bordered bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>S No</th>
+            <th>Product</th>
+            <th>Customer</th>
+            <th>Original Price</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ sale.Item_name.Item_name }}</td>
+            <td>{{ sale.Customer.Cust_name }}</td>
+            <td>{{ sale.Original_price }}</td>
+            <td>{{ sale.Quantity }}</td>
+            <td>{{ sale.Total_price }}</td>
+            <td>{{ sale.Sale_date }}</td>
+            <td>
+                <a href="{% url 'view_sale' sale.id %}" class="btn btn-sm btn-primary">View</a>
+                <a href="{% url 'update_sale' sale.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_sale' sale.id %}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure you want to delete this sale?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center">No sales found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Pagination -->
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if sales.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ sales.previous_page_number }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        {% for num in sales.paginator.page_range %}
+        <li class="page-item {% if sales.number == num %}active{% endif %}">
+            <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if sales.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ sales.next_page_number }}">Next</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endblock %}

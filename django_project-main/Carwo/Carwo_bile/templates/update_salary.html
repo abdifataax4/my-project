@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>{{ form.instance.pk|yesno:"Update Salary Payment,Add Salary Payment" }}</h4>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'salary_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

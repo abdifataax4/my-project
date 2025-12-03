@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4><strong>Order Details</strong></h4>
+<div class="card p-4 bg-white">
+    <p><strong>Customer:</strong> {{ order.Customer.Cust_name }}</p>
+    <p><strong>Employee:</strong> {{ order.employee.Emp_Name }}</p>
+    <p><strong>Status:</strong> {{ order.Status }}</p>
+    <p><strong>Total Amount:</strong> {{ order.Total_amount }}</p>
+    <p><strong>Order Date:</strong> {{ order.Order_date }}</p>
+    <div class="mt-3">
+        <a href="{% url 'update_order' order.id %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'orders' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

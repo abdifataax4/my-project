@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h4 class="d-flex justify-content-between text-primary"><strong>Suppliers</strong>
+    <a href="{% url 'add_supplier' %}" class="btn btn-primary mb-3">+ Add Suppliers</a>
+</h4>
+
+<!-- Search Form (Added) -->
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search suppliers..." value="{{ query }}">
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+</form>
+
+<table class="table table-striped table-bordered bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>S No</th>
+            <th>Supplier_name</th>
+            <th>Product</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sup in suppliers %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ sup.Supplier_name }}</td>
+            <td>{{ sup.Product_name }}</td>
+            <td>{{ sup.Phone }}</td>
+            <td>{{ sup.Email }}</td>
+            <td>{{ sup.Address }}</td>
+            <td>
+                <a href="{% url 'view_supplier' sup.id %}" class="btn btn-sm btn-primary">View</a>
+                <a href="{% url 'update_supplier' sup.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_supplier' sup.id %}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure you want to delete this supplier?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">No suppliers found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Pagination (Added) -->
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if suppliers.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ suppliers.previous_page_number }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        {% for num in suppliers.paginator.page_range %}
+        <li class="page-item {% if suppliers.number == num %}active{% endif %}">
+            <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if suppliers.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ suppliers.next_page_number }}">Next</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}
